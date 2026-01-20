@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Te Amo ❤️</title>
+
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            height: 200vh;
+            background: radial-gradient(circle, #ff2a68, #1f1c2c);
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-family: 'Segoe UI', sans-serif;
+            text-align: center;
+            color: white;
+        }
+
+        .seccion {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+
+        /* ❤️ TE AMO */
+
+        .teamo {
+            position: relative;
+            z-index: 2;
+            font-size: clamp(60px, 10vw, 90px);
+            font-weight: 900;
+            color: white;
+            text-shadow: 0 0 15px #ff004f, 0 0 60px red;
+            animation: latido 1.2s infinite;
+            margin: 0;
+        }
+
+        .fondo-teamo {
+            background: radial-gradient(circle, #ff004f, #1f1c2c);
+            padding: 40px 60px;
+            border-radius: 30px;
+            box-shadow: 0 0 40px pink;
+        }
+
+        /* 📸 RAMO DE FOTOS */
+
+        .ramo {
+            display: grid;
+            grid-template-columns: repeat(5, 50px);
+            gap: 12px;
+            justify-content: center;
+            margin-top: 25px;
+        }
+
+        .ramo img {
+            width: 50px;
+            height: 50px;
+            object-fit: cover;
+            border-radius: 10px;
+            box-shadow: 0 0 8px rgba(255, 105, 180, .9);
+            transition: transform .3s;
+        }
+
+        .ramo img:hover {
+            transform: scale(1.2);
+        }
+
+        .frase {
+            font-size: 32px;
+            margin-top: 15px;
+        }
+
+        /* 🎁 REGALO */
+
+        .regalo {
+            margin-top: 40px;
+            cursor: pointer;
+            animation: latido 1.5s infinite;
+        }
+
+        .caja {
+            font-size: 120px;
+        }
+
+        .mensaje-regalo {
+            display: none;
+            margin-top: 20px;
+            font-size: 26px;
+            max-width: 700px;
+            text-shadow: 0 0 15px pink;
+        }
+
+        /* 🎈 GLOBOS */
+
+        .globo,
+        .corazon {
+            position: absolute;
+            font-size: 50px;
+            animation: flotar 6s linear infinite;
+        }
+
+        @keyframes flotar {
+            0% {
+                bottom: -80px;
+                opacity: 1;
+            }
+
+            100% {
+                bottom: 110%;
+                opacity: 0;
+            }
+        }
+
+        @keyframes latido {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.15);
+            }
+        }
+
+        audio {
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+    <h4></h4>
+    <h3>
+        🌟 Mi Vida 🌟
+    </h3>
+    <h2>
+        🌹 Bienvenida 🌹
+    </h2>
+    <h1>
+        ❤️ Para Mi Amor ❤️
+    </h1>
+
+    <h5></h5>
+    <h6></h6>
+    <h1></h1>
+    <div class="seccion">
+        <div class="teamo fondo-teamo">TE AMO ❤️</div>
+
+        <div class="ramo">
+            <img src="foto1.jpg">
+            <img src="foto2.jpg">
+            <img src="foto3.jpg">
+            <img src="foto4.jpg">
+            <img src="foto5.jpg">
+
+            <img src="foto6.jpg">
+            <img src="foto1.jpg">
+            <img src="foto2.jpg">
+
+            <img src="p1.jpg">
+            <img src="p2.jpg">
+            <img src="choco.jpg">
+            <img src="p3.jpg">
+            <img src="p4.jpg">
+        </div>
+
+        <div class="frase" id="frase">Eres el amor de mi vida 💖</div>
+
+        <div class="regalo" onclick="abrirRegalo()">
+            <h2>✨ Ábrelo ✨</h2>
+            <div class="caja" id="caja">🎁</div>
+        </div>
+
+        <div class="mensaje-regalo" id="mensajeRegalo">
+            Te amo de mil maneras, con el alma, con el mundo y con Dios como testigo. ❤️🙏
+        </div>
+
+        <audio id="musica" loop>
+            <source src="./Lee Hi (이하이) - ONLY (Easy Lyrics) (2).mp3" type="audio/mpeg">
+        </audio>
+
+        <script>
+            const audio = document.getElementById("musica");
+            document.addEventListener("click", () => audio.play(), {
+                once: true
+            });
+
+            function abrirRegalo() {
+                document.getElementById("caja").innerHTML = "🎉";
+                document.getElementById("mensajeRegalo").style.display = "block";
+            }
+
+            function crearCorazon() {
+                const c = document.createElement("div");
+                c.className = "corazon";
+                c.innerHTML = "❤️";
+                c.style.left = Math.random() * window.innerWidth + "px";
+                document.body.appendChild(c);
+                setTimeout(() => c.remove(), 6000);
+            }
+            setInterval(crearCorazon, 300);
+
+            const frases = [
+                "Eres mi todo ❤️",
+                "Mi corazón late por ti 💓",
+                "Contigo todo es amor 💖",
+                "Eres mi sueño hecho realidad ✨",
+                "Te amo hoy y siempre 🌹"
+            ];
+            let i = 0;
+            setInterval(() => {
+                document.getElementById("frase").innerText = frases[i];
+                i = (i + 1) % frases.length;
+            }, 3000);
+        </script>
+
+</body>
+
+</html>
